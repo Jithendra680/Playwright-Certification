@@ -37,7 +37,6 @@ test.describe('Playwright 101 Assignment', () => {
     await page.locator('button#showInput').click();
 
     // 7. Validate whether the same text message is displayed in the right-hand panel under "Your Message:"
-    // Using page.locator (CSS selector locator type - this ensures we use 3 different locators)
     const outputMessage = page.locator('#message');
     await expect(outputMessage).toHaveText(welcomeMessage);
   });
@@ -78,9 +77,8 @@ test.describe('Playwright 101 Assignment', () => {
     await submitButton.click();
 
     // 3. Assert "Please fill in the fields" error message
-    // HTML5 validation messages are browser-dependent (e.g. "Please fill out this field.")
     const nameInput = page.locator('#name');
-    const validationMessage = await nameInput.evaluate((el: HTMLInputElement) => el.validationMessage);
+    const validationMessage = await nameInput.evaluate((el) => el.validationMessage);
     const isValidMessage = validationMessage === 'Please fill in the fields' || validationMessage === 'Please fill out this field.';
     expect(isValidMessage).toBe(true);
 
